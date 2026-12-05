@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1422">
+<title>Royal Slots &amp; World Poker Tables | VIP Club</title>
+<meta name="description" content="Choose your arena: Royal Slots or the World Poker Tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-cyan:#48D4D0; --brand-mint:#6EE7B7; --brand-navy:#0B1422;
+  --brand-surface:#101F33; --brand-white:#FFFFFF; --brand-silver:#CBD5E1;
+  --head:'Space Grotesk',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--brand-navy);color:var(--brand-white);font-family:var(--head)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+main{
+  position:relative;height:100vh;height:100dvh;min-height:520px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:clamp(12px,3vh,32px) 16px clamp(8px,1.6vh,18px);
+}
+.badge{
+  font:500 clamp(10px,2.9vw,12px)/1 var(--mono);letter-spacing:.14em;color:var(--brand-cyan);
+  border:1px solid rgba(72,212,208,.4);background:rgba(16,31,51,.7);
+  padding:9px 14px;border-radius:6px;white-space:nowrap;
+}
+.badge i{font-style:normal;color:var(--brand-mint);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+h1,.sub{text-shadow:0 2px 14px #0B1422,0 0 6px #0B1422}
+h1{font-weight:700;font-size:clamp(30px,min(6.4vw,7vh),68px);line-height:1.05;letter-spacing:-.025em;margin-top:clamp(8px,1.8vh,18px)}
+.sub{color:var(--brand-silver);font-size:clamp(13px,min(3.8vw,2.2vh),18px);line-height:1.5;max-width:38em;margin-top:8px;text-wrap:balance}
+#stage{
+  flex:1;min-height:180px;width:min(440px,100%);margin:6px 0;
+  background:none;border:0;cursor:pointer;position:relative;border-radius:20px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#stage:focus-visible{outline:2px solid var(--brand-cyan);outline-offset:-2px}
+#fallback{display:none;font-size:clamp(100px,24vh,220px);color:var(--brand-cyan);text-shadow:0 0 40px var(--brand-cyan)}
+.no-gl #fallback{display:block}
+.no-gl #gl{display:none}
+nav{display:flex;gap:14px;justify-content:center;width:100%;max-width:640px}
+.btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.4em;
+  min-height:clamp(46px,7vh,58px);padding:10px 18px;border-radius:12px;
+  font-weight:700;font-size:clamp(14px,4vw,17px);text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible,footer a:focus-visible{outline:2px solid var(--brand-white);outline-offset:3px}
+.slots{background:var(--brand-cyan);color:var(--brand-navy);box-shadow:0 0 22px rgba(72,212,208,.55),0 0 60px rgba(72,212,208,.25)}
+.slots:hover{box-shadow:0 0 30px rgba(72,212,208,.85),0 0 80px rgba(72,212,208,.4)}
+.poker{
+  background:rgba(16,31,51,.72);color:var(--brand-white);border:1px solid var(--brand-mint);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 0 18px rgba(110,231,183,.32),inset 0 0 18px rgba(110,231,183,.12);
+}
+.poker:hover{box-shadow:0 0 32px rgba(110,231,183,.65),inset 0 0 24px rgba(110,231,183,.22)}
+footer{margin-top:clamp(8px,1.8vh,18px)}
+.note{font:500 11px/1.5 var(--mono);color:var(--brand-silver)}
+footer a{font:500 12px/1 var(--mono);color:var(--brand-silver);display:inline-block;padding:8px;text-underline-offset:4px}
+footer a:hover{color:var(--brand-cyan)}
+@media (max-width:560px){nav{flex-direction:column;gap:10px}.btn{flex:none}}
+@media (max-height:520px) and (min-width:561px){
+  main{min-height:320px;padding-top:8px}
+  .sub{display:none}
+  h1{font-size:26px;margin-top:6px}
+  #stage{min-height:120px;margin:2px 0}
+  footer{margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.badge i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+  <p class="badge"><i>●</i> VIP CASINO LOBBY • INSTANT ACCESS</p>
+  <h1>Choose Your Arena</h1>
+  <p class="sub">Step into high-voltage Royal Slots or take your seat at the World Poker Tables.</p>
+  <button id="stage" type="button" aria-label="Flip the Ace of Spades"><span id="hit"></span><span id="fallback" aria-hidden="true">♠</span></button>
+  <nav aria-label="Choose a lobby">
+    <!-- Lobby links: change the href values here -->
+    <a class="btn slots" href="https://slots.code-sa.co.za">Enter Royal Slots →</a>
+    <a class="btn poker" href="https://slots.code-sa.co.za">Enter World Poker Tables →</a>
+  </nav>
+  <footer>
+    <p class="note">Free play only • No real-money betting • No cash withdrawals</p>
+    <a href="https://code-sa.co.za">VIP Support &amp; Contact</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+'use strict';
+const canvas = document.getElementById('gl');
+const stage = document.getElementById('stage');
+const hit = document.getElementById('hit');
+const gl = canvas.getContext('webgl', {antialias:true, alpha:false, powerPreference:'high-performance'});
+const noGL = () => document.documentElement.classList.add('no-gl');
+if (!gl) return noGL();
+
+/* ---------- card artwork (drawn once on 2D canvases) ---------- */
+const TW = 768, TH = 1075;               // artwork size
+const CYAN='#48D4D0', MINT='#6EE7B7', NAVY='#0B1422', SURF='#101F33', SILVER='#CBD5E1', WHITE='#FFFFFF';
+const make = () => { const c=document.createElement('canvas'); c.width=TW; c.height=TH; return [c,c.getContext('2d')]; };
+
+function spade(g, x, y, s){              // s = half width
+  g.beginPath();
+  g.moveTo(x, y - s*1.15);
+  g.bezierCurveTo(x+s*.25,y-s*.65, x+s*1.05,y-s*.3, x+s,y+s*.28);
+  g.bezierCurveTo(x+s*.95,y+s*.84, x+s*.28,y+s*.86, x+s*.07,y+s*.45);
+  g.quadraticCurveTo(x+s*.1,y+s*.88, x+s*.38,y+s*1.1);
+  g.lineTo(x-s*.38,y+s*1.1);
+  g.quadraticCurveTo(x-s*.1,y+s*.88, x-s*.07,y+s*.45);
+  g.bezierCurveTo(x-s*.28,y+s*.86, x-s*.95,y+s*.84, x-s,y+s*.28);
+  g.bezierCurveTo(x-s*1.05,y-s*.3, x-s*.25,y-s*.65, x,y-s*1.15);
+  g.closePath();
+}
+function curl(g, x, y, r, dir, a0){      // one filigree scroll
+  g.beginPath();
+  for (let i=0;i<=60;i++){
+    const t=i/60, a=a0+dir*t*Math.PI*3.1, rr=r*(1-t*.86);
+    const px=x+Math.cos(a)*rr, py=y+Math.sin(a)*rr;
+    i ? g.lineTo(px,py) : g.moveTo(px,py);
+  }
+  g.stroke();
+}
+function leaf(g, x, y, len, ang){
+  g.save(); g.translate(x,y); g.rotate(ang);
+  g.beginPath(); g.moveTo(0,0);
+  g.quadraticCurveTo(len*.5,-len*.32,len,0);
+  g.quadraticCurveTo(len*.5,len*.32,0,0);
+  g.fill(); g.restore();
+}
+function mirrored(g, fn){                 // repeat in all four corners
+  for (const [sx,sy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){
+    g.save(); g.translate(TW/2,TH/2); g.scale(sx,sy); g.translate(-TW/2,-TH/2); fn(); g.restore();
+  }
+}
+// Every silver stroke goes through this so the colour art and the metal mask stay aligned.
+function filigree(g, color){
+  g.strokeStyle=color; g.fillStyle=color; g.lineCap='round';
+  const rr=(m,r,w)=>{ g.lineWidth=w; g.beginPath(); g.roundRect ? g.roundRect(m,m,TW-2*m,TH-2*m,r) : g.rect(m,m,TW-2*m,TH-2*m); g.stroke(); };
+  rr(16,40,9); rr(34,28,2.5); rr(66,18,2); rr(76,12,4);
+  mirrored(g, () => {
+    g.lineWidth=4.5; curl(g,128,128,48,1,Math.PI);
+    g.lineWidth=3;   curl(g,214,104,27,-1,Math.PI*.6); curl(g,104,214,27,1,Math.PI*.9);
+    curl(g,280,92,15,1,Math.PI/2); curl(g,92,300,15,-1,0);
+    g.lineWidth=2;
+    g.beginPath(); g.moveTo(88,420); g.bezierCurveTo(112,330,72,250,110,178); g.stroke();
+    g.beginPath(); g.moveTo(370,90); g.bezierCurveTo(300,114,240,72,170,108); g.stroke();
+    leaf(g,168,160,46,.75); leaf(g,176,122,30,0); leaf(g,122,176,30,Math.PI/2);
+    leaf(g,318,97,26,.2); leaf(g,97,356,26,Math.PI/2-.2);
+    for (let i=0;i<9;i++){ g.beginPath(); g.arc(100+i*34,50,3,0,7); g.fill(); }
+    for (let i=0;i<13;i++){ g.beginPath(); g.arc(50,100+i*34,3,0,7); g.fill(); }
+  });
+  for (const [x,y,a] of [[TW/2,76,0],[TW/2,TH-76,Math.PI]]){   // top and bottom crests
+    g.save(); g.translate(x,y); g.rotate(a); g.lineWidth=3;
+    curl(g,-34,26,20,1,-Math.PI/2); curl(g,34,26,20,-1,-Math.PI/2);
+    leaf(g,0,10,48,Math.PI/2); leaf(g,0,10,32,Math.PI*.2); leaf(g,0,10,32,Math.PI*.8);
+    g.restore();
+  }
+}
+function emblemRings(g, color, cy){
+  g.strokeStyle=color; g.fillStyle=color;
+  g.lineWidth=3; g.beginPath(); g.arc(TW/2,cy,236,0,7); g.stroke();
+  g.lineWidth=1.5; g.beginPath(); g.arc(TW/2,cy,254,0,7); g.stroke();
+  for (let i=0;i<32;i++){
+    const a=i/32*Math.PI*2;
+    leaf(g, TW/2+Math.cos(a)*256, cy+Math.sin(a)*256, i%4?14:30, a);
+  }
+}
+function index(g, color){
+  for (const flip of [0,1]){
+    g.save();
+    if (flip){ g.translate(TW,TH); g.rotate(Math.PI); }
+    g.fillStyle=color; g.textAlign='center';
+    g.font="700 112px 'Space Grotesk', system-ui, sans-serif";
+    g.fillText('A',142,320);
+    spade(g,142,372,31); g.fill();
+    g.restore();
+  }
+}
+function art(){
+  const CY = TH/2 - 8;
+  // front colour
+  const [front,f]=make();
+  const bg=f.createRadialGradient(TW/2,CY,40,TW/2,CY,640);
+  bg.addColorStop(0,SURF); bg.addColorStop(1,NAVY);
+  f.fillStyle=bg; f.fillRect(0,0,TW,TH);
+  filigree(f,SILVER); emblemRings(f,SILVER,CY); index(f,WHITE);
+  spade(f,TW/2,CY,176); f.fillStyle=NAVY; f.fill();
+  f.lineWidth=20; f.strokeStyle=SILVER; f.stroke();
+  f.lineWidth=4; f.strokeStyle=NAVY; f.stroke();
+  f.fillStyle=SILVER; f.textAlign='center';
+  f.font="500 25px 'JetBrains Mono', monospace";
+  f.fillText('ROYAL  •  VIP CLUB',TW/2,TH-148);
+  // mask: red = polished metal, green = energy core
+  const [mask,m]=make();
+  m.fillStyle='#000'; m.fillRect(0,0,TW,TH);
+  filigree(m,'#f00'); emblemRings(m,'#f00',CY); index(m,'#600');
+  spade(m,TW/2,CY,176); m.fillStyle='#0f0'; m.fill();
+  m.lineWidth=20; m.strokeStyle='#f00'; m.stroke();
+  // back
+  const [back,b]=make();
+  b.fillStyle=SURF; b.fillRect(0,0,TW,TH);
+  b.strokeStyle='rgba(72,212,208,.22)'; b.lineWidth=2;
+  for (let i=-TH;i<TW+TH;i+=44){
+    b.beginPath(); b.moveTo(i,0); b.lineTo(i+TH,TH); b.stroke();
+    b.beginPath(); b.moveTo(i,0); b.lineTo(i-TH,TH); b.stroke();
+  }
+  b.fillStyle=NAVY; b.beginPath(); b.arc(TW/2,TH/2,236,0,7); b.fill();
+  filigree(b,SILVER); emblemRings(b,SILVER,TH/2);
+  spade(b,TW/2,TH/2,130); b.fillStyle=CYAN; b.shadowColor=MINT; b.shadowBlur=50; b.fill();
+  const [bmask,bm]=make();
+  bm.fillStyle='#000'; bm.fillRect(0,0,TW,TH);
+  filigree(bm,'#f00'); emblemRings(bm,'#f00',TH/2);
+  spade(bm,TW/2,TH/2,130); bm.fillStyle='#0f0'; bm.fill();
+  return {front,mask,back,bmask};
+}
+
+/* ---------- shaders ---------- */
+const NOISE = `
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+17.1;a*=.5;}return v;}
+`;
+const CY3 = 'vec3(.282,.831,.816)', MI3 = 'vec3(.431,.906,.718)';
+const PREC = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+`;
+
+const bgVS = `attribute vec2 p; void main(){gl_Position=vec4(p,0,1);}`;
+const bgFS = PREC + `
+uniform vec2 res,centre,par; uniform float time,cardH;
+void main(){
+  vec2 uv=gl_FragCoord.xy/res; float asp=res.x/res.y;
+  vec3 col=vec3(.043,.078,.133);
+  vec2 d=(gl_FragCoord.xy-centre)/cardH;
+  col=mix(col,vec3(.063,.122,.2),exp(-dot(d,d)*1.6));
+  col+=${CY3}*exp(-dot(d,d)*3.2)*(.11+.02*sin(time*2.1));
+  // out-of-focus bokeh, mostly warm with a few brand-colour lights
+  for(int i=0;i<22;i++){
+    float n=float(i);
+    float r1=fract(sin(n*12.99)*43758.5), r2=fract(sin(n*78.23)*12543.1), r3=fract(sin(n*39.42)*29531.7);
+    vec2 c=vec2(r1, fract(r2+time*(.003+.006*r3)));
+    c.x+=.02*sin(time*.17+n); c+=par*(.008+.025*r3);
+    float rad=.018+.055*r3*r3;
+    float dist=length((uv-c)*vec2(asp,1.))/min(1.,asp*1.5);
+    float disc=smoothstep(rad,rad*.55,dist)*(.75+.25*smoothstep(rad*.4,rad*.9,dist));
+    vec3 tint= i<16 ? mix(vec3(1.,.67,.31),vec3(1.,.85,.58),r2) : mix(${CY3},${MI3},r2);
+    col+=tint*disc*(.05+.09*r1)*(.7+.3*sin(time*(.4+r2)+n*2.));
+  }
+  col*=1.-.42*dot(uv-.5,uv-.5)*1.6;
+  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;
+  gl_FragColor=vec4(col,1);
+}`;
+
+// Shared projection: world units are card-local, y up.
+const PROJ = `
+uniform vec2 res,centre; uniform float scale;
+vec4 project(vec3 w){
+  float persp=1./(1.-w.z/6.);
+  vec2 px=centre+w.xy*scale*persp;
+  return vec4(px/res*2.-1.,0.,1.);
+}`;
+
+const flameVS = `attribute vec2 p; varying vec2 q;` + PROJ + `
+uniform float lift;
+void main(){ q=p*vec2(1.35,1.65); q.y+=.2; gl_Position=project(vec3(q+vec2(0,lift),-.1)); }`;
+const flameFS = PREC + NOISE + `
+varying vec2 q; uniform float time,squash,boost;
+float box(vec2 p,vec2 b,float r){vec2 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+void main(){
+  vec2 p=q; float t=time;
+  float w=max(.7*squash,.12);
+  // sample the card outline below this pixel so flames lick upward
+  vec2 warp=vec2(fbm(p*2.6+vec2(0,-t*1.5))-.5, fbm(p*2.6+vec2(5.2,-t*1.9)));
+  float up=smoothstep(-.9,1.1,p.y);
+  vec2 s=p+warp*vec2(.34,-.5*(.35+up));
+  float d=box(s,vec2(w,.98),.09);
+  float n=fbm(vec2(p.x*4.2,p.y*2.4-t*2.6)+warp*1.7);
+  float body=exp(-max(d,0.)*(8.5-2.*up));
+  float f=body*smoothstep(.26,.8,n)*1.55*(1.-.6*smoothstep(.95,1.5,p.y));
+  float rim=exp(-abs(box(p,vec2(w,.98),.07))*26.);
+  float tongue=smoothstep(.45,.95,f);
+  vec3 col=mix(${CY3},${MI3},smoothstep(.38,.56,fbm(p*2.2-vec2(0,t*.8))));
+  vec3 c=col*(f*.78+rim*.5)+vec3(.75,1.,.95)*tongue*.16;
+  vec2 e=abs(q-vec2(0,.2))/vec2(1.35,1.65);
+  c*=(1.-smoothstep(.72,1.,e.x))*(1.-smoothstep(.62,.95,e.y))*boost;
+  gl_FragColor=vec4(c,1);
+}`;
+
+const cardVS = `attribute vec3 p,n; attribute vec2 uv; varying vec2 vUv; varying vec3 vN,vW;
+uniform mat3 rot; uniform float lift;` + PROJ + `
+void main(){ vUv=uv; vN=rot*n; vW=rot*p+vec3(0,lift,0); gl_Position=project(vW); }`;
+const cardFS = PREC + NOISE + `
+varying vec2 vUv; varying vec3 vN,vW;
+uniform sampler2D tex,mask; uniform float time,side;
+void main(){
+  vec3 N=normalize(vN), V=normalize(vec3(0,0,6)-vW);
+  if(side>.5){  // bevelled silver edge
+    float s=pow(max(dot(N,normalize(vec3(-.4,.7,.6))),0.),3.);
+    gl_FragColor=vec4(vec3(.8,.835,.882)*(.45+.55*s)+${CY3}*.25*(1.-abs(dot(N,V))),1); return;
+  }
+  vec3 base=texture2D(tex,vUv).rgb; vec4 m=texture2D(mask,vUv);
+  vec3 L=normalize(vec3(-.55+.35*sin(time*.6),.65,.75));
+  vec3 H=normalize(L+V);
+  float diff=.78+.3*max(dot(N,L),0.);
+  // brushed-metal relief from a little normal jitter
+  vec3 Nm=normalize(N+vec3(noise(vUv*vec2(90,130))-.5,noise(vUv*vec2(130,90)+9.)-.5,0)*.22);
+  float spec=pow(max(dot(Nm,H),0.),24.);
+  float band=.5+.5*sin((vUv.x+vUv.y)*7.+N.x*9.-N.y*6.);
+  vec3 col=base*diff;
+  col=mix(col, base*(.6+.42*band)+vec3(spec*.55), m.r);
+  col+=vec3(.9,.96,1.)*pow(max(dot(N,H),0.),90.)*.35;
+  // living plasma core
+  vec2 c=(vUv-vec2(.5,.507))*vec2(1,1.4);
+  float t=time;
+  float a=fbm(c*7.+vec2(0,t*.9)), b=fbm(c*9.+a*3.-vec2(t*.5,t*.2));
+  float vein=pow(1.-abs(b*2.-1.),7.);
+  float heart=exp(-dot(c,c)*34.)*(.85+.15*sin(t*3.));
+  vec3 plasma=mix(vec3(.043,.14,.2),${CY3},smoothstep(.25,.72,b));
+  plasma=mix(plasma,${MI3},smoothstep(.38,.62,a));
+  plasma+=vec3(.75,1.,.92)*(vein*.45+heart*.7);
+  col=mix(col,plasma,m.g);
+  col+=${CY3}*exp(-dot(c,c)*13.)*.16*(1.-m.g);   // spill light
+  // foil sweep
+  col+=vec3(.5,.9,.9)*pow(max(0.,sin((vUv.x*.9+vUv.y*.5)*3.-t*.9)),40.)*.14;
+  gl_FragColor=vec4(col,1);
+}`;
+
+const emberVS = `attribute vec4 s; uniform float time,dpr,lift,front; varying float a,k;` + PROJ + `
+void main(){
+  float life=fract(time*(.12+.22*s.y)+s.x);
+  float side=s.z*2.-1.;
+  float x=side*(.85+.25*life*s.w)+sin(time*(1.+s.y*2.)+s.x*40.)*.09*life;
+  float y=-1.05+s.w*.9+life*(1.2+1.1*s.y);
+  if(s.w>.55){ x=side*.8; y=.7+life*(.5+s.y*.8); x+=sin(time*2.+s.x*30.)*.12*life; }
+  a=smoothstep(0.,.12,life)*(1.-life)*step(front,s.y)*step(s.y,front+.82);
+  k=fract(s.x*7.3);
+  vec3 w=vec3(x,y+lift,front>.5?.3:-.05);
+  gl_Position=project(w);
+  gl_PointSize=(2.5+8.*fract(s.y*5.7))*dpr*(scale/(250.*dpr))*(1.-.5*life);
+}`;
+const emberFS = PREC + `
+varying float a,k;
+void main(){
+  float d=length(gl_PointCoord-.5)*2.;
+  float g=exp(-d*d*4.)*smoothstep(1.,.6,d);
+  vec3 c=mix(${CY3},${MI3},k)+vec3(.6)*exp(-d*d*18.);
+  gl_FragColor=vec4(c*g*a*1.5,1);
+}`;
+
+/* ---------- geometry ---------- */
+const HW=.7, HH=.98, R=.075, T=.016;
+function outline(){
+  const pts=[];
+  for (const [cx,cy,a0] of [[HW-R,HH-R,0],[-HW+R,HH-R,.5],[-HW+R,-HH+R,1],[HW-R,-HH+R,1.5]])
+    for (let i=0;i<=10;i++){
+      const a=(a0+i/20)*Math.PI;
+      pts.push([cx+Math.cos(a)*R, cy+Math.sin(a)*R, Math.cos(a), Math.sin(a)]);
+    }
+  return pts;
+}
+function cardGeometry(){
+  const o=outline(), front=[], back=[], edge=[];
+  const v=(arr,x,y,z,nx,ny,nz,u,w)=>arr.push(x,y,z,nx,ny,nz,u,w);
+  o.forEach((a,i)=>{
+    const b=o[(i+1)%o.length];
+    for (const [x,y] of [[0,0],a,b]) v(front,x,y,T,0,0,1,x/(2*HW)+.5,.5-y/(2*HH));
+    for (const [x,y] of [[0,0],b,a]) v(back,x,y,-T,0,0,-1,.5-x/(2*HW),.5-y/(2*HH));
+    for (const [p,z] of [[a,T],[a,-T],[b,T],[b,T],[a,-T],[b,-T]]) v(edge,p[0],p[1],z,p[2],p[3],0,0,0);
+  });
+  return {front,back,edge};
+}
+
+/* ---------- GL plumbing ---------- */
+function program(vs,fs){
+  const p=gl.createProgram();
+  for (const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p,s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u={}, a={};
+  for (let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){ const n=gl.getActiveUniform(p,i).name; u[n]=gl.getUniformLocation(p,n); }
+  for (let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);i++){ const n=gl.getActiveAttrib(p,i).name; a[n]=gl.getAttribLocation(p,n); }
+  return {p,u,a};
+}
+const buffer = data => { const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW); return b; };
+function use(prog,buf,layout){
+  gl.useProgram(prog.p);
+  for (let i=0;i<8;i++) gl.disableVertexAttribArray(i);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  const stride=layout.reduce((n,l)=>n+l[1],0)*4; let off=0;
+  for (const [name,size] of layout){
+    gl.enableVertexAttribArray(prog.a[name]);
+    gl.vertexAttribPointer(prog.a[name],size,gl.FLOAT,false,stride,off); off+=size*4;
+  }
+}
+function texture(img,tex){
+  tex=tex||gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  // power-of-two copy so mipmaps work and the filigree does not shimmer
+  const c=document.createElement('canvas'); c.width=1024; c.height=1024; c.getContext('2d').drawImage(img,0,0,1024,1024);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return tex;
+}
+
+let P, B, X={}, counts;
+function init(){
+  P={bg:program(bgVS,bgFS), flame:program(flameVS,flameFS), card:program(cardVS,cardFS), ember:program(emberVS,emberFS)};
+  const g=cardGeometry();
+  const seeds=[]; for (let i=0;i<260*4;i++) seeds.push(Math.random());
+  B={quad:buffer([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), front:buffer(g.front), back:buffer(g.back), edge:buffer(g.edge), ember:buffer(seeds)};
+  counts={front:g.front.length/8, back:g.back.length/8, edge:g.edge.length/8};
+  X={}; upload();
+}
+function upload(){ const a=art(); for (const k in a) X[k]=texture(a[k],X[k]); }
+
+/* ---------- layout & interaction ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dpr=1, W=0, H=0, scale=1, cx=0, cy=0;
+function resize(){
+  dpr=Math.min(window.devicePixelRatio||1, 1.75);
+  W=Math.round(canvas.clientWidth*dpr); H=Math.round(canvas.clientHeight*dpr);
+  canvas.width=W; canvas.height=H; gl.viewport(0,0,W,H);
+  const r=stage.getBoundingClientRect();
+  const s=Math.min(r.height/2.42, r.width/2.0);
+  scale=s*dpr;
+  cx=(r.left+r.width/2)*dpr;
+  cy=H-(r.top+r.height*.54)*dpr;
+  hit.style.width=(2*HW*s)+'px'; hit.style.height=(2*HH*s)+'px';
+  if (still) requestAnimationFrame(draw);
+}
+const aim={x:0,y:0}, par={x:0,y:0};
+function point(e){
+  aim.x=Math.max(-1,Math.min(1,e.clientX/innerWidth*2-1));
+  aim.y=Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1));
+}
+addEventListener('pointermove',point,{passive:true});
+addEventListener('pointerdown',point,{passive:true});
+addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse'){aim.x=0;aim.y=0;} });
+document.documentElement.addEventListener('pointerleave',()=>{aim.x=0;aim.y=0;});
+
+let flipStart=-1, now=0, lastFlip=-9;
+const FLIP=1.25;
+function flip(){
+  if (still || flipStart>=0) return;
+  flipStart=now; lastFlip=now;
+}
+hit.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse' && now-lastFlip>2.5) flip(); });
+stage.addEventListener('click',flip);
+
+/* ---------- render ---------- */
+function rotation(rx,ry,rz){        // column-major Rz * Rx * Ry
+  const a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);
+  return [e*c-f*b*d, f*c+e*b*d, -a*d,  -f*a, e*a, b,  e*d+f*b*c, f*d-e*b*c, a*c];
+}
+const set=(prog,o)=>{ for (const k in o){ const v=o[k], l=prog.u[k]; if(l==null) continue; typeof v==='number'?gl.uniform1f(l,v):gl.uniform2fv(l,v); } };
+
+let t0=null, prev=0;
+function draw(ms){
+  if (gl.isContextLost()) return;
+  if (t0===null) t0=ms;
+  const t=still?4.2:(ms-t0)/1000;
+  const dt=Math.min(.05,Math.max(0,t-prev)); prev=t; now=t;
+  const ease=1-Math.exp(-dt*6);
+  par.x+=(aim.x-par.x)*ease; par.y+=(aim.y-par.y)*ease;
+
+  let spin=0, pop=0;
+  if (flipStart>=0){
+    const k=Math.min(1,(t-flipStart)/FLIP);
+    const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    spin=e*Math.PI*2; pop=Math.sin(k*Math.PI);
+    if (k>=1) flipStart=-1;
+  }
+  const lift=still?0:Math.sin(t*1.35)*.045;
+  const ry=(still?-.18:Math.sin(t*.55)*.32) + par.x*.42 + spin;
+  const rx=(still?.05:Math.sin(t*.83)*.07) + par.y*.28;
+  const rot=rotation(rx,ry,still?0:Math.sin(t*.47)*.025);
+  const sc=scale*(1+pop*.06);
+  const base={res:[W,H], centre:[cx,cy], scale:sc, time:t, lift, dpr};
+
+  gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+  use(P.bg,B.quad,[['p',2]]);
+  set(P.bg,{res:[W,H],centre:[cx,cy],time:t,cardH:2*scale,par:[-par.x,par.y]});
+  gl.drawArrays(gl.TRIANGLES,0,6);
+
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE);
+  use(P.flame,B.quad,[['p',2]]);
+  set(P.flame,{...base, squash:Math.abs(Math.cos(ry)), boost:1+pop*.6});
+  gl.drawArrays(gl.TRIANGLES,0,6);
+  use(P.ember,B.ember,[['s',4]]);
+  set(P.ember,{...base,front:0}); gl.drawArrays(gl.POINTS,0,260);
+
+  // convex slab: back-face culling gives correct ordering without a depth buffer
+  gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE);
+  const layout=[['p',3],['n',3],['uv',2]];
+  const faces=[['edge',null,null,1],['front','front','mask',0],['back','back','bmask',0]];
+  for (const [geo,tex,mask,side] of faces){
+    use(P.card,B[geo],layout);
+    set(P.card,{...base,side});
+    gl.uniformMatrix3fv(P.card.u.rot,false,rot);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,X[tex||'front']); gl.uniform1i(P.card.u.tex,0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,X[mask||'mask']); gl.uniform1i(P.card.u.mask,1);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.drawArrays(gl.TRIANGLES,0,counts[geo]);
+  }
+
+  gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND);
+  use(P.ember,B.ember,[['s',4]]);
+  set(P.ember,{...base,front:.82}); gl.drawArrays(gl.POINTS,0,260);
+
+  if (!still) raf=requestAnimationFrame(draw);
+}
+
+let raf=0;
+function start(){
+  try { init(); } catch (err) { console.error(err); noGL(); return; }
+  document.documentElement.classList.remove('no-gl');
+  resize(); cancelAnimationFrame(raf); raf=requestAnimationFrame(draw);
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault(); cancelAnimationFrame(raf); noGL();});
+canvas.addEventListener('webglcontextrestored',start);
+addEventListener('resize',resize);
+start();
+if (document.fonts){
+  // redraw the card lettering and re-measure once the web fonts arrive
+  Promise.all([document.fonts.load("700 100px 'Space Grotesk'"), document.fonts.load("500 24px 'JetBrains Mono'")])
+    .then(()=>document.fonts.ready)
+    .then(()=>{ if(!gl.isContextLost() && P){ upload(); resize(); } })
+    .catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
